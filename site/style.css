@@ -1,0 +1,111 @@
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Newsreader;src:url(assets/fonts/Newsreader.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --ink:#181e29;--body:#46505e;--muted:#646d79;--blue:#234fbb;--line:#dfe3e9;
+  --serif:Newsreader,Georgia,serif;--paper:#fdfcf9;
+  font:16px/1.65 Inter,Arial,sans-serif;color:var(--ink);background:var(--paper);
+  scroll-padding-top:24px;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1040px,88%)}
+a{color:inherit;text-decoration:none;transition:color .16s}
+a:hover,summary:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:#d7e4ff}
+p,h1,h2,h3,figure{margin:0}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.symbols{position:absolute;width:0;height:0}
+img{display:block;max-width:100%;height:auto}
+.mast,nav,.social,.social a,footer,.controls{display:flex;align-items:center}
+.mast,footer,.controls{justify-content:space-between}
+.mast{height:88px;border-bottom:1px solid var(--line)}
+nav,.social{gap:32px;font-size:14px;font-weight:500}
+nav a,.social a{padding:8px 0}
+.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:clamp(46px,4.5vw,58px) 0}
+.bay{width:105%;max-width:none;margin-left:-1%;mix-blend-mode:multiply}
+.kicker{color:var(--blue);font-size:12px;letter-spacing:.135em;text-transform:uppercase;font-weight:600}
+h1,h2{text-wrap:balance;font-family:var(--serif);font-weight:500;letter-spacing:-.044em;line-height:1.07}
+h1{font-size:clamp(62px,6.6vw,84px);margin:22px 0 8px;letter-spacing:-.052em;word-spacing:.025em}
+.intro{max-width:444px;font-size:18px;line-height:1.62;letter-spacing:-.018em;color:var(--body)}
+.intro a,article p a,.case-link{color:var(--blue);font-weight:500}
+.intro a:hover,article p a:hover,.case-link:hover,details a:hover,.controls a{text-decoration:underline;text-underline-offset:4px}
+.social{margin-top:21px;gap:25px}
+.social a{gap:8px}
+section{margin-bottom:50px}
+h2{font-size:38px;border-bottom:1px solid #bfc6d1;padding-bottom:15px}
+article{display:grid;grid-template-columns:24% 1fr;padding:32px 0;border-bottom:1px solid var(--line)}
+article:last-child{border:none}
+article>div{min-width:0}
+.date{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:4px;letter-spacing:-.014em}
+h3{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.035em}
+h3 svg{height:15px;width:15px;margin:0 0 1px 8px;color:var(--muted)}
+h3 a:hover svg{color:inherit}
+article p{text-wrap:pretty;margin-top:10px;color:var(--body);letter-spacing:-.012em;font-size:15.5px;max-width:77ch}
+article strong{font-weight:600;color:var(--ink)}
+.role{font-size:15px;margin-top:3px;color:var(--blue);font-weight:500}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#e1e6ef}
+.post span{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500;margin-top:10px;line-height:1.45;letter-spacing:-.015em}
+.post svg{width:14px;height:14px}
+.post:hover img{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}
+.case-link,details{font-size:14px;margin-top:15px}
+.case-link{display:inline-block}
+summary{list-style:none;width:fit-content;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:18px;line-height:1;color:var(--blue)}
+details[open] summary::before{content:"−"}
+details a{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+details a:last-child{border:0}
+details a::before{content:"";border:solid transparent;border-width:5px 0 5px 8px;border-left-color:var(--blue)}
+#projects h3,#bio h3{font-size:19px}
+#bio p{margin-top:4px}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);font-size:14px}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;border-radius:16px;width:min(92%,590px);background:white;color:var(--ink);padding:0 16px 16px;max-height:90dvh}
+dialog.video{width:min(94%,960px)}
+dialog::backdrop{background:rgba(12,19,35,.63)}
+.controls{position:sticky;top:0;background:white;padding:8px 0;z-index:1;font-size:14px}
+.controls button{border:none;background:none;cursor:pointer;font-size:28px;width:42px;height:42px}
+#player{display:grid;justify-items:center;min-height:100px}
+#player iframe{max-width:100%;border:0}
+.video iframe{width:100%;aspect-ratio:16/9}
+.preview{font-size:15px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.preview p{margin:10px 0 16px;color:var(--body)}
+.preview img{border-radius:8px;width:100%}
+@media(min-width:741px) and (max-width:1090px){h1{font-size:6.95vw}}
+@media(max-width:940px){
+  .intro{font-size:16px}
+  .hero{grid-template-columns:54% 46%}
+  article{grid-template-columns:27% 1fr}
+  .posts{gap:10px}
+  .post span{align-items:flex-start;font-size:12px}
+  .post svg{margin-top:2px}
+}
+@media(max-width:740px){
+  body{width:min(89%,560px)}
+  .mast{height:70px}
+  .mast img{width:41px}
+  nav{gap:18px;font-size:13px}
+  .hero{display:flex;flex-direction:column;align-items:flex-start;padding:44px 0 30px}
+  .bay{width:100%;max-width:420px;align-self:center;margin:20px 0 0}
+  .kicker{font-size:11px;letter-spacing:.1em}
+  h1{font-size:clamp(46px,13.8vw,68px);margin:17px 0 7px}
+  h2{font-size:32px;padding-bottom:12px}
+  .social{gap:21px;margin-top:14px;font-size:13px}
+  .social a{gap:6px}
+  article{display:block;padding:24px 0}
+  .date{margin-bottom:7px;font-size:13px;padding:0}
+  article p{font-size:15px}
+  .role{font-size:14px}
+  section{margin-bottom:30px}
+}
+@media(max-width:520px){
+  .posts{grid-template-columns:1fr;gap:13px}
+  .post{display:flex;gap:13px;align-items:center}
+  .post img{width:34%;border-radius:6px}
+  .post span{margin:0;font-size:13px}
+}
+@media(max-width:368px){
+  nav,.social{gap:12px;font-size:12px}
+  .mast img{width:36px}
+}

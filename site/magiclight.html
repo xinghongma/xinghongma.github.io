@@ -1,125 +1,166 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Magiclight WF · Product Workflow</title>
-    <meta name="description" content="Magiclight 的产品经理 WF：从用户意图到 Agent 执行、评估与恢复。" />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
-    <style>
-      :root { --bg:#fff; --fg:#0a0a0a; --muted:#f5f5f5; --muted-fg:#737373; --border:#e5e5e5; --success:#3d9e34; --warning:#d69f00; --accent:#0a924b; --serif:"Playfair Display","Noto Serif SC",Georgia,serif; --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
-      * { box-sizing:border-box; }
-      body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
-      main { max-width:42rem; margin:0 auto; padding:4rem 1.5rem 6rem; }
-      h1 { margin:0; font:400 2.25rem/1.1 var(--serif); letter-spacing:-.025em; }
-      .lede { margin:1.5rem 0 0; color:var(--muted-fg); font:1rem var(--mono); }
-      .tagline { margin:1.25rem 0 0; font-size:1rem; line-height:1.7; }
-      .tagline strong { font-weight:700; }
-      .prompt-card { margin-top:2.5rem; overflow:hidden; background:var(--muted); border:1px solid var(--border); border-radius:.625rem; }
-      .prompt-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.625rem 1rem; color:var(--muted-fg); border-bottom:1px solid var(--border); font-size:.75rem; }
-      .copy-btn { padding:.25rem .625rem; color:var(--muted-fg); cursor:pointer; background:var(--bg); border:1px solid var(--border); border-radius:.4375rem; font-size:.75rem; }
-      .copy-btn:hover { color:var(--fg); background:var(--muted); }
-      pre { margin:0; white-space:pre-wrap; overflow-x:auto; font:.8125rem/1.6 var(--mono); }
-      .prompt-body,.code-block { padding:1rem 1.25rem 1.25rem; }
-      .section-label { margin:3rem 0 .75rem; color:var(--muted-fg); font:.6875rem var(--mono); letter-spacing:.1em; text-transform:uppercase; }
-      .arch-grid,.siblings { display:grid; gap:1rem; }
-      .arch-card { padding:1.125rem 1.25rem 1.25rem; border:1px solid var(--border); border-radius:.625rem; }
-      .arch-kind { margin:0; font:700 .8125rem var(--mono); }
-      .arch-list { display:flex; flex-direction:column; gap:.4rem; margin:.75rem 0 0; padding:0; list-style:none; font-size:.875rem; }
-      .arch-list li::before { margin-right:.5rem; color:var(--accent); content:"·"; }
-      .arch-note { margin:.875rem 0 0; padding-top:.75rem; color:var(--muted-fg); border-top:1px solid var(--border); font-size:.75rem; line-height:1.6; }
-      table { width:100%; border-collapse:collapse; }
-      th,td { padding:.5rem 0; text-align:left; border-bottom:1px solid var(--border); font-size:.875rem; vertical-align:top; }
-      th { color:var(--muted-fg); font-weight:400; }
-      .success { color:var(--success); } .warning { color:var(--warning); }
-      .code-block { background:var(--muted); border:1px solid var(--border); border-radius:.625rem; }
-      .screenshot-card,.video-card { overflow:hidden; background:var(--muted); border:1px solid var(--border); border-radius:.625rem; }
-      .screenshot-card { margin-top:1rem; }
-      .screenshot-card img { display:block; width:100%; height:auto; }
-      .screenshot-card figcaption,.video-card figcaption { border-top:1px solid var(--border); }
-      .screenshot-card figcaption { padding:.75rem 1.25rem .875rem; font-size:.8125rem; }
-      .video-grid { display:grid; gap:1rem; margin-top:1rem; }
-      .video-card video { display:block; width:100%; height:auto; background:#111; }
-      .video-card figcaption { display:flex; flex-direction:column; gap:.25rem; padding:.75rem 1rem .875rem; }
-      .video-title { font-size:.8125rem; }
-      .video-meta { color:var(--muted-fg); font-size:.6875rem; }
-      .sibling { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.875rem 1.125rem; color:inherit; text-decoration:none; border:1px solid var(--border); border-radius:.625rem; transition:border-color .14s; }
-      .sibling:hover { border-color:var(--accent); }
-      .sibling-name,.sibling-desc { display:block; } .sibling-name { font-size:.9375rem; } .sibling-desc { margin-top:.125rem; color:var(--muted-fg); font-size:.8125rem; } .sibling-arrow { color:var(--muted-fg); font-family:var(--mono); }
-      footer { display:flex; justify-content:space-between; gap:1rem; margin-top:4rem; padding-top:1.5rem; color:var(--muted-fg); border-top:1px solid var(--border); font-size:.75rem; }
-      .disclaimer { margin-top:1.5rem; color:var(--muted-fg); font-size:.6875rem; line-height:1.6; }
-      @media (min-width:640px) { main { padding-top:6rem; } h1 { font-size:3rem; } .arch-grid,.siblings,.video-grid { grid-template-columns:1fr 1fr; } }
-      @media (max-width:520px) { footer { flex-direction:column; gap:.6rem; } }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Magiclight WF</h1>
-      <p class="lede">$ product-manager --mode workflow --scope video-agent</p>
-      <p class="tagline">把复杂的视频 AI 生产，从固定 pipeline 变成可理解、可控制、可恢复的产品工作流。<strong>产品经理不控制每个节点，而是设计正确的上下文、边界和反馈回路。</strong></p>
-      <section class="prompt-card">
-        <div class="prompt-header"><span>复制到 Claude Code / Codex / Cursor</span><button class="copy-btn" type="button">⧉ 复制</button></div>
-        <pre class="prompt-body">帮我把一个视频需求跑成可控的 WF。
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing a video agent at Magiclight AI — Xinghong Ma</title>
+  <meta name="description" content="A product case study on turning a video brief into an editable plan, managing creative decisions, and recovering from failed generations.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{max-width:780px}
+    main{margin:64px auto}
+    h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.042em}
+    .intro{max-width:100%;margin-top:20px}
+    section{margin:48px 0}
+    h2{font-size:clamp(28px,4.5vw,36px);margin-bottom:20px}
+    h3{font-size:18px;letter-spacing:-.02em}
+    p:not(.kicker),td,li{color:var(--body)}
+    .prompt{background:#f1f4fa;border-radius:10px;padding:20px 24px;margin-top:30px}
+    .prompt header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+    button{font:inherit;font-size:13px;padding:8px 12px;cursor:pointer;background:white;border:1px solid #c5cedf;color:var(--blue);border-radius:6px}
+    pre{white-space:pre-wrap;font:14px/1.65 ui-monospace,monospace;margin:18px 0 0}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+    .pair p{margin-top:8px;font-size:15px}
+    table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+    th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 14px 12px 0;vertical-align:top}
+    th{font-weight:600}
+    th:last-child,td:last-child{padding-right:0}
+    th:first-child{width:20%}
+    figure{margin-top:22px}
+    img,video{border-radius:8px}
+    video{display:block;width:100%;aspect-ratio:9/16;background:#13181f}
+    figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+    ol{padding-left:22px}
+    li{margin-bottom:10px;padding-left:4px}
+    strong{color:var(--ink);font-weight:600}
+    li::marker{color:var(--blue)}
+    .note{font-size:14px}
+    @media(max-width:620px){
+      main{margin-top:40px}
+      .pair{grid-template-columns:1fr;gap:20px}
+      th,td{font-size:13px;padding:10px 7px 10px 0;overflow-wrap:anywhere}
+      .prompt{padding:16px}
+      .prompt header{font-size:13px}
+      pre{font-size:13px}
+      video{max-height:72dvh}
+      footer{font-size:12px}
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="mast">
+    <a href="index.html" aria-label="Xinghong Ma home"><img src="mark.svg" alt="" width="49" height="32"></a>
+    <nav><a href="index.html#magiclight">← Back to work</a><a href="https://www.magiclight.ai/">Magiclight AI →</a></nav>
+  </header>
+  <main>
+    <p class="kicker">Magiclight AI · Product case study</p>
+    <h1>Designing a video agent</h1>
+    <p class="intro">If a product changes color halfway through an ad, the creator should be able to fix that shot and keep the rest. At Magiclight AI, I designed a workflow that lets creators review a plan, approve costly steps, and retry individual shots.</p>
+    <div class="prompt">
+      <header><span>Prompt for Claude Code, Codex, or Cursor</span><button type="button" aria-live="polite">Copy</button></header>
+      <pre>Turn my video brief into a production plan I can review.
 
-先确认目标、受众、平台、时长、比例和成功标准；
-再选择创意路线，生成 Script、Storyboard 和 Edit Plan；
-把资产、生成任务、字幕、合成和 QA 记录成可追踪状态；
-低风险步骤自动推进，结构、成本和不可逆动作需要确认；
-失败时优先局部修复或重新路由，不要默认整条链路重做；
-最后用首剪接受率、任务完成率、恢复率、成本和延迟复盘。</pre>
-      </section>
-      <p class="section-label">PM WF · 产品经理的工作层</p>
-      <div class="arch-grid">
-        <section class="arch-card"><h2 class="arch-kind">Intent &amp; Product Layer</h2><ul class="arch-list"><li>目标 / 受众 / 平台 / 时长</li><li>创意路线与成功标准</li><li>澄清问题与用户确认点</li></ul><p class="arch-note">把用户说的“做一个好看的视频”变成可执行、可评估的产品问题。</p></section>
-        <section class="arch-card"><h2 class="arch-kind">Harness &amp; Execution Layer</h2><ul class="arch-list"><li>Skill 路由 / 任务状态 / 资产事实</li><li>生成 / 合成 / 字幕 / QA</li><li>局部重试与失败恢复</li></ul><p class="arch-note">让长链路任务可观察、可解释、可暂停，也能从最小影响范围恢复。</p></section>
+1. Confirm the goal, audience, platform, duration, aspect ratio, and success criteria.
+2. Choose a creative direction. Draft a script, storyboard, and edit plan.
+3. Track the status of each asset, generation task, caption, composite, and quality check.
+4. Proceed with low-risk steps. Ask before changing the structure, incurring costs, or taking irreversible actions.
+5. If a step fails, retry it or switch tools. Keep the work that already passed review.
+6. Report first-cut acceptance, completion and recovery rates, cost, and time to delivery.</pre>
+    </div>
+    <section>
+      <h2>From a brief to a first cut</h2>
+      <div class="pair">
+        <div><h3>Define the creative brief</h3>
+          <p>When someone asks for “a great video,” the agent needs to learn who will watch it, where it will run, how long it should be, and what viewers should do next. Those answers shape the creative direction and review points.</p></div>
+        <div><h3>Track the production work</h3>
+          <p>The agent selects a tool for each step and records which assets it used. Creators can inspect the progress of generation, compositing, captions, and quality checks, pause a job, and resume at the step that failed.</p></div>
       </div>
-      <p class="section-label">Workflow Routing · 工作流路由</p>
-      <table><thead><tr><th>阶段</th><th>事实产物</th><th>产品判断</th></tr></thead><tbody><tr><td>需求</td><td>Intent Brief</td><td class="success">先澄清，再执行</td></tr><tr><td>规划</td><td>Script · Storyboard</td><td class="success">高成本生成前确认</td></tr><tr><td>生产</td><td>Asset DAG · Run Report</td><td class="warning">可观察 · 可恢复</td></tr><tr><td>评估</td><td>QA · Feedback</td><td class="warning">局部修复或重路由</td></tr></tbody></table>
-      <p class="section-label">Agent Loop · 从固定 Pipeline 到 Agent</p>
-      <pre class="code-block">User Brief
-    ↓
-Intent Parser → Style Extractor → Skill Router
-    ↓
-Generation Plan → Skill Execution → Evaluation
-    ↓
-Refine / Re-route → Approval → Accepted Creative</pre>
-      <figure class="screenshot-card"><img src="assets/magiclight/character-match-rewrite.jpg" alt="角色匹配和模型改写工作流界面" /><figcaption>角色匹配&amp;模型改写</figcaption></figure>
-      <p class="section-label">E-commerce Replication Skills · 电商复刻 Skills</p>
-      <pre class="code-block">commerce_replication_skill
-  → parse product page, assets, claims, and visual language
-  → map product value props to a short-form creative brief
-  → generate scene plan, copy variants, and platform-native edits
-  → validate product consistency, CTA, price, and policy boundaries
-  → return: source assets / prompt versions / edit plan / QA report</pre>
-      <div class="video-grid">
-        <figure class="video-card"><video controls preload="metadata" playsinline><source src="assets/magiclight/commerce-replication.mp4" type="video/mp4" /></video><figcaption><strong class="video-title">商品视觉复刻</strong><span class="video-meta">电商复刻 Skill · 视频模块 01</span></figcaption></figure>
-        <figure class="video-card"><video controls preload="metadata" playsinline><source src="assets/magiclight/pinduoduo-replication.mp4" type="video/mp4" /></video><figcaption><strong class="video-title">拼多多内容复刻</strong><span class="video-meta">电商复刻 Skill · 视频模块 02</span></figcaption></figure>
+    </section>
+    <section>
+      <h2>When to ask for approval</h2>
+      <table>
+        <thead><tr><th>Stage</th><th>Output</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Brief</td><td>Creative brief</td><td>Resolve open questions before planning.</td></tr>
+          <tr><td>Planning</td><td>Script and storyboard</td><td>Get approval before spending credits on generation.</td></tr>
+          <tr><td>Production</td><td>Asset dependencies and run log</td><td>Show progress and save each completed step.</td></tr>
+          <tr><td>Review</td><td>Quality checks and creator feedback</td><td>Fix a shot or choose a different tool.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>How the agent revises a shot</h2>
+      <p>The agent reads the brief, identifies the visual style, and chooses the tools it needs. It generates a plan, executes it, and checks the results against the brief. If a character looks inconsistent, the agent can match the reference and rewrite the prompt for that shot before asking the creator to approve it.</p>
+      <figure>
+        <img src="assets/magiclight/character-match-rewrite.jpg" loading="lazy" alt="The Magiclight interface for matching characters to references and rewriting prompts">
+        <figcaption>Character matching and prompt rewriting in the original product interface.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Recreating e-commerce ads</h2>
+      <ol>
+        <li>Extract product facts, claims, assets, and visual style from the product page.</li>
+        <li>Turn the main selling points into a brief for a short video.</li>
+        <li>Plan scenes, write copy variants, and tailor edits to each platform.</li>
+        <li>Check the product’s appearance, call to action, price, and compliance with platform rules.</li>
+        <li>Save the source assets, prompt versions, edit plan, and quality report together.</li>
+      </ol>
+      <div class="pair">
+        <figure><video controls muted playsinline preload="metadata" aria-label="Product visuals demo" src="assets/magiclight/commerce-replication.mp4"></video><figcaption>Recreating product visuals</figcaption></figure>
+        <figure><video controls muted playsinline preload="metadata" aria-label="Pinduoduo ad demo" src="assets/magiclight/pinduoduo-replication.mp4"></video><figcaption>Recreating a Pinduoduo ad</figcaption></figure>
       </div>
-      <p class="section-label">Creative Routes · 创意路线</p>
-      <div class="arch-grid">
-        <section class="arch-card"><h2 class="arch-kind">Feature Ad</h2><ul class="arch-list"><li>功能证明优先</li><li>旁白驱动产品录屏</li><li>字幕 / CTA / 合成 / QA</li></ul><p class="arch-note">用逐词 ASR 找到演示区间，让产品操作和叙事时序保持一致。</p></section>
-        <section class="arch-card"><h2 class="arch-kind">Hook Story</h2><ul class="arch-list"><li>冲突开场与情绪变化</li><li>第二人物 / 旁观者 POV</li><li>互动评论与 CTA</li></ul><p class="arch-note">服务社交内容增长：先抓住注意力，再把产品信息放进故事里。</p></section>
-        <section class="arch-card"><h2 class="arch-kind">Epic Story</h2><ul class="arch-list"><li>世界观 / 英雄 / 反转</li><li>首尾帧延续视觉状态</li><li>电影感字幕与黑场 CTA</li></ul><p class="arch-note">适合品牌叙事与高视觉冲击内容，但要避免把一次性交付锁死成模板。</p></section>
-        <section class="arch-card"><h2 class="arch-kind">Creative Run</h2><ul class="arch-list"><li>目标 / 变体 / Prompt 版本</li><li>资产 / QA / 审批 / 发布</li><li>表现与下一轮动作</li></ul><p class="arch-note">每一次生产都应是可追踪的创意运行记录，而不只是一个输出文件夹。</p></section>
+    </section>
+    <section>
+      <h2>Creative direction</h2>
+      <div class="pair">
+        <div><h3>Feature demo</h3><p>Show the feature in use. Match screen recordings to word-level timestamps in the voice-over, then add captions, a call to action, and a final quality check.</p></div>
+        <div><h3>Short social story</h3><p>Open with a conflict and show how a character reacts. A second character or an observer can introduce the product and invite viewers to comment.</p></div>
+        <div><h3>Cinematic brand story</h3><p>Build a world around a protagonist and a twist. Match the last frame of each shot to the first frame of the next, then close with a call to action on black.</p></div>
+        <div><h3>Creative testing</h3><p>For each version, record the goal, prompts, assets, checks, approval, and publication date. Use performance data to decide what to change in the next version.</p></div>
       </div>
-      <p class="section-label">Product Guardrails · 自动化边界</p>
-      <table><thead><tr><th>原则</th><th>自动化</th><th>保留确认</th></tr></thead><tbody><tr><td>风险</td><td>低风险、可逆步骤</td><td>结构、成本、不可逆动作</td></tr><tr><td>失败</td><td>局部修复、单链路重试</td><td>结构性变化、重新规划</td></tr><tr><td>评估</td><td>协议、技术、QA 检查</td><td>创意偏好与最终接受</td></tr></tbody></table>
-      <p class="section-label">Signals · 用什么判断 WF 真的有效</p>
-      <pre class="code-block">intent_accuracy       → 用户是否被正确理解
-first_pass_acceptance → 首剪是否可用
-task_completion       → 是否完成真实目标
-recovery_rate         → 失败后能否最小代价恢复
-cost × latency        → 自动化是否值得</pre>
-      <div class="siblings"><a class="sibling" href="index.html"><span><strong class="sibling-name">Xinghong Ma</strong><span class="sibling-desc">Back to resume</span></span><span class="sibling-arrow">↗</span></a><a class="sibling" href="https://magiclight.app/" target="_blank" rel="noreferrer"><span><strong class="sibling-name">Magiclight AI</strong><span class="sibling-desc">Open product site</span></span><span class="sibling-arrow">↗</span></a></div>
-      <footer><span>Magiclight · Product Manager WF</span><span>Intent → Execution → Evaluation</span></footer>
-      <p class="disclaimer">A concise case-study view of a video-agent product workflow. Metrics are evaluation targets, not performance claims.</p>
-    </main>
-    <script>
-      const button = document.querySelector(".copy-btn");
-      const prompt = document.querySelector(".prompt-body").textContent;
-      button.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(prompt); button.textContent = "✓ 已复制"; window.setTimeout(() => { button.textContent = "⧉ 复制"; }, 1600); } catch (_) {}
-      });
-    </script>
-  </body>
+    </section>
+    <section>
+      <h2>Where automation stops</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Agent handles</th><th>Creator approves</th></tr></thead>
+        <tbody>
+          <tr><td>Risk</td><td>Low-risk, reversible steps</td><td>Structural changes, costs, and irreversible actions</td></tr>
+          <tr><td>Recovery</td><td>Local fixes and individual retries</td><td>Revisions to the overall plan</td></tr>
+          <tr><td>Review</td><td>Format, technical, and quality checks</td><td>Creative choices and the final cut</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>How I evaluate the workflow</h2>
+      <ol>
+        <li><strong>Intent accuracy.</strong> Did the plan match the creator’s request?</li>
+        <li><strong>First-cut acceptance.</strong> How often was the first edit usable as delivered?</li>
+        <li><strong>Completion rate.</strong> How often did creators finish the video they set out to make?</li>
+        <li><strong>Recovery rate.</strong> How often could the agent fix a failure without starting over?</li>
+        <li><strong>Cost and latency.</strong> How much did each accepted video cost, and how long did it take?</li>
+      </ol>
+      <p class="note">These are the measures I use to evaluate the design. Actual results vary by project.</p>
+    </section>
+  </main>
+  <footer><a href="index.html#magiclight">← Xinghong Ma</a><a href="#top">Back to top ↑</a></footer>
+  <script>
+    const button = document.querySelector('.prompt button');
+    const promptText = document.querySelector('.prompt pre');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptText.textContent);
+        button.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(promptText);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = 'Selected for copying';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 2200);
+    });
+  </script>
+</body>
 </html>
