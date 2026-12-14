@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://xinghongma.github.io/">
   <link rel="icon" href="mark.svg">
   <link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="media.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="media.js?v=3" defer></script>
 </head>
-<body id="top">
+<body id="top" class="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -20,6 +20,9 @@
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.19c0 .32.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
     <symbol id="x" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M2 2h6.3l5.1 6.9L19.5 2h2.4l-7.4 8.4L22.8 22h-6.3l-5.7-7.8L4 22H1.5l8.2-9.3Zm3.3 1.7 12.1 16.6h2.1L7.4 3.7Z"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5a1.4 1.4 0 0 1 2.1-1.2l12 7.5a1.4 1.4 0 0 1 0 2.4l-12 7.5A1.4 1.4 0 0 1 6 19.5Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   </svg>
   <header class="mast">
     <a href="#top" aria-label="Xinghong Ma home"><img src="mark.svg" alt="" width="49" height="32"></a>
@@ -41,127 +44,148 @@
     </div>
     <section id="experience">
       <h2>Work experience</h2>
-      <article id="philo">
+      <article id="philo" class="entry">
         <header class="job">
           <h3><a href="https://www.philoai.com/">Philo AI<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
-          <span class="role">Business Development Manager · GTM</span>
+          <span class="role">Business Development Manager</span>
           <span class="date">Sep 2026 – Present</span>
+          <p>I built Philo’s GTM strategy from scratch and signed its first customer, Cheliz.</p>
+          <dl class="results" aria-label="Launch campaign on X">
+            <div><dt>Impressions on X</dt><dd>3.2M</dd></div>
+            <div><dt>Developer sign-ups</dt><dd>120+</dd></div>
+          </dl>
         </header>
-        <p>Led Philo’s 0-to-1 GTM strategy and signed its first customer, Cheliz. <span class="impact">Our launch campaign on X generated <strong>3.2M impressions</strong> and <strong>120+ developer sign-ups</strong>.</span></p>
-        <div class="posts">
-          <figure class="post">
-            <figcaption>
-              <a href="https://x.com/Philo_AGI/status/2128142148721885292" target="_blank" rel="noopener noreferrer" aria-label="Read A vision of digital life on X">
-                <span class="byline"><svg aria-hidden="true"><use href="#x"/></svg><b>@Philo_AGI</b><time datetime="2026-12-02">Dec 2</time><svg aria-hidden="true"><use href="#out"/></svg></span>
-                <span class="excerpt">For a long time, digital life has belonged to science fiction.</span>
-              </a>
-            </figcaption>
-            <div class="clip">
-              <video muted playsinline preload="none" controls src="https://video.twimg.com/amplify_video/2128119297197137920/vid/avc1/1280x720/S4oPsz3LlR3Hpslz.mp4" poster="assets/film.webp" aria-label="A vision of digital life"></video>
-              <button hidden type="button" aria-label="Play A vision of digital life"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="duration">1:13</span></button>
-            </div>
+        <div class="gallery feature">
+          <figure class="reel">
+            <a class="cover" href="https://x.com/Philo_AGI/status/2128142148721885292" data-site="X" data-aspect="16/9" data-title="A vision of digital life" data-src="https://video.twimg.com/amplify_video/2128119297197137920/vid/avc1/1280x720/S4oPsz3LlR3Hpslz.mp4" data-excerpt="For a long time, digital life has belonged to science fiction." aria-label="Play A vision of digital life">
+              <img src="assets/film.webp" alt="" loading="eager">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="runtime">1:13</span>
+            </a>
+            <figcaption><a href="https://x.com/Philo_AGI/status/2128142148721885292" target="_blank" rel="noopener noreferrer" aria-label="A vision of digital life on X"><span>A vision of digital life</span><svg aria-hidden="true"><use href="#x"/></svg></a></figcaption>
           </figure>
-          <figure class="post">
-            <figcaption>
-              <a href="https://x.com/Philo_AGI/status/2131403643916038612" target="_blank" rel="noopener noreferrer" aria-label="Read Philo × Cheliz LIVE on X">
-                <span class="byline"><svg aria-hidden="true"><use href="#x"/></svg><b>@Philo_AGI</b><time datetime="2026-12-11">Dec 11</time><svg aria-hidden="true"><use href="#out"/></svg></span>
-                <span class="excerpt">How a character responds is part of who they are.</span>
-              </a>
-            </figcaption>
-            <div class="clip">
-              <video muted playsinline preload="none" controls src="https://video.twimg.com/amplify_video/2131208779597565953/vid/avc1/720x960/E1cPsXTtG-PvQKjq.mp4" poster="assets/cheliz.webp" aria-label="Philo × Cheliz LIVE"></video>
-              <button hidden type="button" aria-label="Play Philo × Cheliz LIVE"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="duration">2:23</span></button>
-            </div>
+          <figure class="reel">
+            <a class="cover" href="https://x.com/Philo_AGI/status/2131403643916038612" data-site="X" data-aspect="3/4" data-title="Cheliz LIVE" data-src="https://video.twimg.com/amplify_video/2131208779597565953/vid/avc1/720x960/E1cPsXTtG-PvQKjq.mp4" data-excerpt="How a character responds is part of who they are." aria-label="Play Cheliz LIVE">
+              <img src="assets/cheliz.webp" alt="" loading="eager">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="runtime">2:23</span>
+            </a>
+            <figcaption><a href="https://x.com/Philo_AGI/status/2131403643916038612" target="_blank" rel="noopener noreferrer" aria-label="Cheliz LIVE on X"><span>Cheliz LIVE</span><svg aria-hidden="true"><use href="#x"/></svg></a></figcaption>
           </figure>
-          <figure class="post">
-            <figcaption>
-              <a href="https://x.com/Philo_AGI/status/2129954086577651947" target="_blank" rel="noopener noreferrer" aria-label="Read AI hosts for live shopping on X">
-                <span class="byline"><svg aria-hidden="true"><use href="#x"/></svg><b>@Philo_AGI</b><time datetime="2026-12-07">Dec 7</time><svg aria-hidden="true"><use href="#out"/></svg></span>
-                <span class="excerpt">E-commerce platforms are already using AI hosts for live shopping.</span>
-              </a>
-            </figcaption>
-            <div class="clip">
-              <video muted playsinline preload="none" controls src="https://video.twimg.com/amplify_video/2129891136437370880/vid/avc1/1280x720/km6K2cC9SEVpR_AO.mp4" poster="assets/shopping.webp" aria-label="AI hosts for live shopping"></video>
-              <button hidden type="button" aria-label="Play AI hosts for live shopping"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="duration">0:44</span></button>
-            </div>
+          <figure class="reel">
+            <a class="cover" href="https://x.com/Philo_AGI/status/2129954086577651947" data-site="X" data-aspect="16/9" data-title="Live shopping" data-src="https://video.twimg.com/amplify_video/2129891136437370880/vid/avc1/1280x720/km6K2cC9SEVpR_AO.mp4" data-excerpt="E-commerce platforms are already using AI hosts for live shopping." aria-label="Play Live shopping">
+              <img src="assets/shopping.webp" alt="" loading="eager">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="runtime">0:44</span>
+            </a>
+            <figcaption><a href="https://x.com/Philo_AGI/status/2129954086577651947" target="_blank" rel="noopener noreferrer" aria-label="Live shopping on X"><span>Live shopping</span><svg aria-hidden="true"><use href="#x"/></svg></a></figcaption>
           </figure>
         </div>
       </article>
-      <article id="magiclight">
+      <article id="magiclight" class="entry">
         <header class="job">
           <h3><a href="magiclight.html">Magiclight AI<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
-          <span class="role">Product Manager · Monetization &amp; Model Partnerships</span>
+          <span class="role">Product Manager <span>Monetization &amp; Model Partnerships</span></span>
           <span class="date">Feb 2026 – Jun 2026</span>
+          <a class="study" href="magiclight.html">Video agent case study →</a>
         </header>
-        <div class="gallery">
-          <div class="demo">
-            <a class="thumb youtube" href="https://www.youtube.com/watch?v=SW2UF3orqm0" aria-label="Play Football Legends"><img width="640" height="360" src="assets/previews/SW2UF3orqm0.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.youtube.com/watch?v=SW2UF3orqm0" target="_blank" rel="noopener noreferrer">Football Legends<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb youtube" href="https://www.youtube.com/watch?v=15XJqORdiHw" aria-label="Play Celestial Forge Passage"><img width="640" height="360" src="assets/previews/15XJqORdiHw.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.youtube.com/watch?v=15XJqORdiHw" target="_blank" rel="noopener noreferrer">Celestial Forge Passage<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb youtube" href="https://www.youtube.com/watch?v=_Nrl0_Da-B4" aria-label="Play Short drama template"><img width="640" height="360" src="assets/previews/_Nrl0_Da-B4.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.youtube.com/watch?v=_Nrl0_Da-B4" target="_blank" rel="noopener noreferrer">Short drama template<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb youtube" href="https://www.youtube.com/watch?v=h8F3baMVZao" aria-label="Play World Cup campaign"><img width="640" height="360" src="assets/previews/h8F3baMVZao.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.youtube.com/watch?v=h8F3baMVZao" target="_blank" rel="noopener noreferrer">World Cup campaign<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+        <div class="gallery four">
+          <figure class="reel">
+            <a class="cover" href="https://www.youtube.com/watch?v=SW2UF3orqm0" data-site="YouTube" data-aspect="16/9" data-title="Football Legends" data-src="https://www.youtube.com/embed/SW2UF3orqm0?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" aria-label="Play Football Legends">
+              <img src="assets/previews/SW2UF3orqm0.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.youtube.com/watch?v=SW2UF3orqm0" target="_blank" rel="noopener noreferrer" aria-label="Football Legends on YouTube"><span>Football Legends</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.youtube.com/watch?v=15XJqORdiHw" data-site="YouTube" data-aspect="16/9" data-title="Celestial Forge" data-src="https://www.youtube.com/embed/15XJqORdiHw?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" aria-label="Play Celestial Forge">
+              <img src="assets/previews/15XJqORdiHw.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.youtube.com/watch?v=15XJqORdiHw" target="_blank" rel="noopener noreferrer" aria-label="Celestial Forge on YouTube"><span>Celestial Forge</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.youtube.com/watch?v=_Nrl0_Da-B4" data-site="YouTube" data-aspect="16/9" data-title="Short drama" data-src="https://www.youtube.com/embed/_Nrl0_Da-B4?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" aria-label="Play Short drama">
+              <img src="assets/previews/_Nrl0_Da-B4.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.youtube.com/watch?v=_Nrl0_Da-B4" target="_blank" rel="noopener noreferrer" aria-label="Short drama on YouTube"><span>Short drama</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.youtube.com/watch?v=h8F3baMVZao" data-site="YouTube" data-aspect="16/9" data-title="World Cup" data-src="https://www.youtube.com/embed/h8F3baMVZao?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" aria-label="Play World Cup">
+              <img src="assets/previews/h8F3baMVZao.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.youtube.com/watch?v=h8F3baMVZao" target="_blank" rel="noopener noreferrer" aria-label="World Cup on YouTube"><span>World Cup</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
         </div>
       </article>
-      <article id="insta360">
+      <article id="insta360" class="entry">
         <header class="job">
           <h3><a href="https://www.insta360.com/">Insta360<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
-          <span class="role">AI Product Manager · Video Editing</span>
+          <span class="role">AI Product Manager <span>Video Editing</span></span>
           <span class="date">Jun 2024 – Dec 2025</span>
         </header>
         <div class="gallery duo">
-          <div class="demo">
-            <a class="thumb" aria-label="Play AI highlight detection on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1hEAUzLEVN&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1hEAUzLEVN.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1hEAUzLEVN/" target="_blank" rel="noopener noreferrer">AI highlight detection<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb" aria-label="Play Editing with AI on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1iWu8zDEPR&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1iWu8zDEPR.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1iWu8zDEPR/" target="_blank" rel="noopener noreferrer">Editing with AI<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1hEAUzLEVN/" data-site="Bilibili" data-aspect="9/16" data-title="AI highlights" data-src="https://player.bilibili.com/player.html?aid=116142123253788&amp;bvid=BV1hEAUzLEVN&amp;cid=36325231456&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play AI highlights">
+              <img src="assets/previews/BV1hEAUzLEVN.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1hEAUzLEVN/" target="_blank" rel="noopener noreferrer" aria-label="AI highlights on Bilibili"><span>AI highlights</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1iWu8zDEPR/" data-site="Bilibili" data-aspect="16/9" data-title="Editing with AI" data-src="https://player.bilibili.com/player.html?aid=114862659210074&amp;bvid=BV1iWu8zDEPR&amp;cid=31084645386&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play Editing with AI">
+              <img src="assets/previews/BV1iWu8zDEPR.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1iWu8zDEPR/" target="_blank" rel="noopener noreferrer" aria-label="Editing with AI on Bilibili"><span>Editing with AI</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
         </div>
       </article>
-      <article id="gaorong">
-        <header class="job">
-          <h3><a href="https://www.gaorongvc.com/">Gaorong Capital<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
-          <span class="role">Investment Research Intern · AI Products</span>
-          <span class="date">Jun 2023 – Sep 2023</span>
-        </header>
+      <article id="gaorong" class="single">
+        <h3><a href="https://www.gaorongvc.com/">Gaorong Capital<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
+        <span class="role">Investment Research Intern · AI Products</span>
+        <span class="date">Jun 2023 – Sep 2023</span>
       </article>
     </section>
     <section id="projects">
       <h2>Selected projects</h2>
-      <article id="podcast">
+      <article id="podcast" class="entry">
         <header class="job">
           <h3><a href="https://xiaohuoche.podcast.xyz/">Thomas &amp; Joe Podcast<svg aria-hidden="true"><use href="#out"/></svg></a></h3>
           <span class="date">Aug 2024 – Apr 2026</span>
+          <p>I interviewed <strong>12 AI founders</strong> and helped grow the show to <strong>300K+ followers</strong> and <strong>20M+ short-video views</strong>.</p>
         </header>
-        <p>Interviewed <strong>12 AI founders</strong> and helped grow the show to <strong>300K+ followers</strong> and <strong>20M+ views</strong> across short videos.</p>
-        <div class="gallery">
-          <div class="demo">
-            <a class="thumb" aria-label="Play Founder interviews on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1DaMgzSERu&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1DaMgzSERu.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1DaMgzSERu/" target="_blank" rel="noopener noreferrer">Founder interviews<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb" aria-label="Play AI conversations on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1RykxBqEX9&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1RykxBqEX9.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1RykxBqEX9/" target="_blank" rel="noopener noreferrer">AI conversations<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb" aria-label="Play Inside Cluely on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1xKN5zVEwZ&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1xKN5zVEwZ.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1xKN5zVEwZ/" target="_blank" rel="noopener noreferrer">Inside Cluely<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
-          <div class="demo">
-            <a class="thumb" aria-label="Play Community meetups on Bilibili in a new tab" target="_blank" rel="noopener noreferrer" href="https://player.bilibili.com/player.html?bvid=BV1nhv2BHE2i&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1"><img width="640" height="360" src="assets/previews/BV1nhv2BHE2i.webp" loading="lazy" alt=""><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span></a>
-            <a class="caption" href="https://www.bilibili.com/video/BV1nhv2BHE2i/" target="_blank" rel="noopener noreferrer">Community meetups<svg aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+        <div class="gallery four">
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1DaMgzSERu/" data-site="Bilibili" data-aspect="2/1" data-title="Founder interviews" data-src="https://player.bilibili.com/player.html?aid=114674804726596&amp;bvid=BV1DaMgzSERu&amp;cid=30471162763&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play Founder interviews">
+              <img src="assets/previews/BV1DaMgzSERu.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1DaMgzSERu/" target="_blank" rel="noopener noreferrer" aria-label="Founder interviews on Bilibili"><span>Founder interviews</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1RykxBqEX9/" data-site="Bilibili" data-aspect="16/9" data-title="AI conversations" data-src="https://player.bilibili.com/player.html?aid=115914775403069&amp;bvid=BV1RykxBqEX9&amp;cid=35459893338&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play AI conversations">
+              <img src="assets/previews/BV1RykxBqEX9.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1RykxBqEX9/" target="_blank" rel="noopener noreferrer" aria-label="AI conversations on Bilibili"><span>AI conversations</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1xKN5zVEwZ/" data-site="Bilibili" data-aspect="16/9" data-title="Inside Cluely" data-src="https://player.bilibili.com/player.html?aid=116195424474691&amp;bvid=BV1xKN5zVEwZ&amp;cid=36561095567&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play Inside Cluely">
+              <img src="assets/previews/BV1xKN5zVEwZ.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1xKN5zVEwZ/" target="_blank" rel="noopener noreferrer" aria-label="Inside Cluely on Bilibili"><span>Inside Cluely</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
+          <figure class="reel">
+            <a class="cover" href="https://www.bilibili.com/video/BV1nhv2BHE2i/" data-site="Bilibili" data-aspect="16/9" data-title="Community meetups" data-src="https://player.bilibili.com/player.html?aid=115798844709558&amp;bvid=BV1nhv2BHE2i&amp;cid=35044328142&amp;page=1&amp;danmaku=0&amp;autoplay=1&amp;muted=1" aria-label="Play Community meetups">
+              <img src="assets/previews/BV1nhv2BHE2i.webp" alt="" loading="lazy">
+              <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </a>
+            <figcaption><a href="https://www.bilibili.com/video/BV1nhv2BHE2i/" target="_blank" rel="noopener noreferrer" aria-label="Community meetups on Bilibili"><span>Community meetups</span><svg aria-hidden="true"><use href="#out"/></svg></a></figcaption>
+          </figure>
         </div>
       </article>
       <details class="more">
@@ -192,10 +216,22 @@
   </main>
   <footer><span>© 2026 Xinghong Ma</span><a href="#top">Back to top ↑</a></footer>
   <dialog aria-labelledby="media-title">
-    <div class="controls"><span id="media-title"></span><a id="source" target="_blank" rel="noopener noreferrer"></a>
-      <form method="dialog"><button aria-label="Close viewer">×</button></form>
+    <div class="viewer">
+      <header>
+        <h2 id="media-title"></h2>
+        <button type="button" id="dismiss" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <div id="player"></div>
+      <footer>
+        <a id="source" target="_blank" rel="noopener noreferrer"></a>
+        <div class="stepper">
+          <button type="button" id="prev" aria-label="Previous video"><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <span id="count" aria-live="polite"></span>
+          <button type="button" id="next" aria-label="Next video"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </footer>
+      <p id="excerpt" hidden></p>
     </div>
-    <div id="player"></div>
   </dialog>
 </body>
 </html>

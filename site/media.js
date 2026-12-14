@@ -1,89 +1,91 @@
-const posts = document.querySelectorAll('.post video');
-const dialog = document.querySelector('dialog');
+// All thumbnails and titles remain ordinary links if dialogs are unavailable.
+const viewer = document.querySelector('dialog');
 const player = document.querySelector('#player');
+const title = document.querySelector('#media-title');
 const source = document.querySelector('#source');
+const excerpt = document.querySelector('#excerpt');
+const count = document.querySelector('#count');
+const covers = Array.from(document.querySelectorAll('.cover'));
+let collection = [];
+let active = 0;
 
-function pauseOthers(active) {
-  posts.forEach(video => {
-    if (video !== active) video.pause();
-  });
+function clearPlayer() {
+  const video = player.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  player.replaceChildren();
 }
 
-// Keep native controls without JavaScript. With JS the whole cover starts playback.
-posts.forEach(video => {
-  const post = video.closest('.post');
-  const button = post.querySelector('button');
-  const original = post.querySelector('a');
-  function showCover() {
-    post.classList.remove('active');
-    video.controls = false;
-    button.hidden = false;
-  }
-  function unavailable() {
-    if (!video.isConnected) return;
-    const link = original.cloneNode(false);
-    link.textContent = 'Watch on X →';
-    link.removeAttribute('aria-label');
-    post.classList.remove('active');
-    video.replaceWith(link);
-    button.remove();
-  }
-  showCover();
-  button.addEventListener('click', () => {
-    pauseOthers(video);
-    post.classList.add('active');
-    button.hidden = true;
+function showVideo(index) {
+  clearPlayer();
+  active = (index + collection.length) % collection.length;
+  const link = collection[active];
+  const data = link.dataset;
+  const [width, height] = data.aspect.split('/').map(Number);
+  viewer.style.setProperty('--ratio',width / height);
+  title.textContent = data.title;
+  source.href = link.href;
+  source.textContent = data.site === 'X' ? 'View post on X ↗' : 'Watch on ' + data.site + ' ↗';
+  count.textContent = (active + 1) + ' / ' + collection.length;
+  excerpt.hidden = !data.excerpt;
+  excerpt.textContent = data.excerpt ? '@Philo_AGI · ' + data.excerpt : '';
+  viewer.classList.toggle('with-quote', !!data.excerpt);
+  if (!viewer.open) viewer.showModal();
+  viewer.scrollTop = 0;
+
+  if (data.site === 'X') {
+    const video = document.createElement('video');
+    video.setAttribute('aria-label', data.title);
+    video.playsInline = true;
     video.controls = true;
     video.muted = true;
-    video.focus({ preventScroll: true });
-    video.play().catch(error => {
-      if (error.name !== 'AbortError') unavailable();
+    video.poster = link.querySelector('img').src;
+    video.src = data.src;
+    video.addEventListener('error', () => {
+      if (!video.isConnected) return;
+      const retry = source.cloneNode(true);
+      retry.removeAttribute('id');
+      retry.textContent = 'Open video on X ↗';
+      player.replaceChildren(retry);
     });
-  });
-  video.addEventListener('play', () => pauseOthers(video));
-  video.addEventListener('error', unavailable);
-  video.addEventListener('ended', () => {
-    showCover();
-    video.load();
-  });
-});
-
-// The provider is contacted only after a specific play request.
-function openDemo(link) {
-  const url = new URL(link.href);
-  const frame = document.createElement('iframe');
-  frame.title = link.closest('.demo').querySelector('.caption').textContent;
-  frame.allow = 'autoplay; fullscreen; picture-in-picture';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.src = 'https://www.youtube.com/embed/' + url.searchParams.get('v') +
-    '?autoplay=1&mute=1&playsinline=1&rel=0';
-  source.href = url.href;
-  source.textContent = 'YouTube →';
-  document.querySelector('#media-title').textContent = frame.title;
-  pauseOthers();
-  player.replaceChildren(frame);
-  dialog.showModal();
+    player.append(video);
+    // A browser may require its own play control, which stays available.
+    video.play().catch(() => {});
+  } else {
+    const frame = document.createElement('iframe');
+    frame.title = data.title;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.src = data.src;
+    player.append(frame);
+  }
 }
 
-// A top-level player avoids Bilibili's third-party frame errors.
-document.querySelectorAll('.demo a[target]').forEach(link => {
-  link.addEventListener('click', () => pauseOthers());
-});
-
-if (typeof dialog.showModal === 'function') {
-  document.querySelectorAll('.youtube').forEach(link => {
+if (viewer && typeof viewer.showModal === 'function') {
+  covers.forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      openDemo(link);
+      collection = Array.from(link.closest('.gallery').querySelectorAll('.cover'));
+      showVideo(collection.indexOf(link));
     });
   });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const box = dialog.getBoundingClientRect();
-    if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  document.querySelector('#prev').onclick = () => showVideo(active - 1);
+  document.querySelector('#next').onclick = () => showVideo(active + 1);
+  document.querySelector('#dismiss').onclick = () => viewer.close();
+  viewer.addEventListener('keydown', event => {
+    if (event.target.closest('video, iframe') || event.metaKey || event.altKey || event.ctrlKey) return;
+    if (event.key === 'ArrowLeft') showVideo(active - 1);
+    if (event.key === 'ArrowRight') showVideo(active + 1);
   });
-  dialog.addEventListener('close', () => player.replaceChildren());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) clearPlayer();
+  });
 }
