@@ -1,85 +1,82 @@
-// Keep external players off the page until a visitor selects a specific item.
+const posts = document.querySelectorAll('.post video');
 const dialog = document.querySelector('dialog');
 const player = document.querySelector('#player');
-const source = document.querySelector('#media-title');
-let widgetLoader;
+const source = document.querySelector('#source');
 
-function loadX() {
-  if (!widgetLoader) {
-    widgetLoader = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = 'https://platform.twitter.com/widgets.js';
-      script.onload = () => window.twttr?.widgets ? resolve(window.twttr.widgets) : reject();
-      script.onerror = reject;
-      document.head.append(script);
-    }).catch(error => {
-      widgetLoader = undefined;
-      throw error;
-    });
-  }
-  return widgetLoader;
+function pauseOthers(active) {
+  posts.forEach(video => {
+    if (video !== active) video.pause();
+  });
 }
 
-async function embedPost(id, link) {
-  const mount = document.createElement('div');
-  mount.style.width = '100%';
-  // A local preview remains readable if the widget is slow or blocked.
-  const preview = document.createElement('a');
-  preview.className = 'preview';
-  preview.href = link.href;
-  preview.target = '_blank';
-  preview.rel = 'noopener noreferrer';
-  const byline = document.createElement('strong');
-  byline.textContent = 'Philo AI · @Philo_AGI · ' + link.dataset.date;
-  const summary = document.createElement('p');
-  summary.textContent = link.dataset.summary;
-  preview.append(byline, summary, link.querySelector('img').cloneNode());
-  player.append(preview, mount);
-  try {
-    const widgets = await loadX();
-    if (!mount.isConnected) return;
-    const post = await widgets.createTweet(id, mount, {
-      conversation: 'none', dnt: true, lang: 'en', align: 'center', theme: 'light'
-    });
-    if (post) preview.remove();
-    else mount.remove();
-  } catch {
-    mount.remove();
+// Keep native controls without JavaScript. With JS the whole cover starts playback.
+posts.forEach(video => {
+  const post = video.closest('.post');
+  const button = post.querySelector('button');
+  const original = post.querySelector('a');
+  function showCover() {
+    post.classList.remove('active');
+    video.controls = false;
+    button.hidden = false;
   }
-}
+  function unavailable() {
+    if (!video.isConnected) return;
+    const link = original.cloneNode(false);
+    link.textContent = 'Watch on X →';
+    link.removeAttribute('aria-label');
+    post.classList.remove('active');
+    video.replaceWith(link);
+    button.remove();
+  }
+  showCover();
+  button.addEventListener('click', () => {
+    pauseOthers(video);
+    post.classList.add('active');
+    button.hidden = true;
+    video.controls = true;
+    video.muted = true;
+    video.focus({ preventScroll: true });
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') unavailable();
+    });
+  });
+  video.addEventListener('play', () => pauseOthers(video));
+  video.addEventListener('error', unavailable);
+  video.addEventListener('ended', () => {
+    showCover();
+    video.load();
+  });
+});
 
-function showMedia(link) {
+// The provider is contacted only after a specific play request.
+function openDemo(link) {
   const url = new URL(link.href);
-  const isPost = url.hostname === 'x.com';
-  const youtube = url.hostname === 'www.youtube.com';
-  const service = isPost ? 'X' : youtube ? 'YouTube' : 'Bilibili';
-  source.href = url.href;
-  source.textContent = 'Open on ' + service + ' →';
-  dialog.classList.toggle('video', !isPost);
-  player.replaceChildren();
-  dialog.showModal();
-  dialog.scrollTop = 0;
-  if (isPost) {
-    embedPost(url.pathname.split('/').pop(), link);
-    return;
-  }
   const frame = document.createElement('iframe');
-  frame.title = link.textContent.trim();
-  frame.allow = "fullscreen; autoplay 'none'";
+  frame.title = link.closest('.demo').querySelector('.caption').textContent;
+  frame.allow = 'autoplay; fullscreen; picture-in-picture';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.src = youtube
-    ? 'https://www.youtube-nocookie.com/embed/' + url.searchParams.get('v') + '?autoplay=0&mute=1&playsinline=1&rel=0'
-    : 'https://player.bilibili.com/player.html?bvid=' + url.pathname.split('/')[2] + '&page=1&high_quality=1&danmaku=0&autoplay=0&muted=1';
-  player.append(frame);
+  frame.src = 'https://www.youtube.com/embed/' + url.searchParams.get('v') +
+    '?autoplay=1&mute=1&playsinline=1&rel=0';
+  source.href = url.href;
+  source.textContent = 'YouTube →';
+  document.querySelector('#media-title').textContent = frame.title;
+  pauseOthers();
+  player.replaceChildren(frame);
+  dialog.showModal();
 }
+
+// A top-level player avoids Bilibili's third-party frame errors.
+document.querySelectorAll('.demo a[target]').forEach(link => {
+  link.addEventListener('click', () => pauseOthers());
+});
 
 if (typeof dialog.showModal === 'function') {
-  document.querySelectorAll('.post, details a').forEach(link => {
+  document.querySelectorAll('.youtube').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      showMedia(link);
+      openDemo(link);
     });
   });
   dialog.addEventListener('click', event => {
